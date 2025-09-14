@@ -1,70 +1,171 @@
 package com.chokri.view;
 
-import com.chokri.controller.AppOrchestrator;
-import com.chokri.utils.UITheme;
-import com.chokri.utils.SessionManager;
-import com.chokri.model.UserRole;
+import com.chokri.controller.LoginController;
+import com.chokri.model.user.UserRole;
+import com.chokri.view.common.UITheme;
+import com.chokri.repository.JsonDataStore;
+import com.chokri.view.student.StudentView;
+import com.chokri.view.teacher.TeacherView;
+
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionEvent;
 
+/**
+ * Vue principale de l'application, offrant des options de navigation
+ * vers les espaces Étudiant et Enseignant.
+ *
+ * @version 1.0
+ * @since 2025-09-14
+ * @author Chokri Kadoussi
+ */
 public class HomeView extends JFrame {
-    private final AppOrchestrator orchestrator;
+    private final CardLayout cardLayout;
+    private final JPanel mainPanel;
+    private final JsonDataStore dataStore;
+    private final LoginController loginController;
+    private JButton studentButton;
+    private JButton teacherButton;
 
-    public HomeView(AppOrchestrator orchestrator) {
-        this.orchestrator = orchestrator;
+    public HomeView() {
+        UITheme.setupFrame(this, "Application Quiz");
+        this.dataStore = new JsonDataStore("data");
+        this.loginController = new LoginController(dataStore);
+        this.cardLayout = new CardLayout();
+        this.mainPanel = new JPanel(cardLayout);
+        mainPanel.setBackground(UITheme.SECONDARY_COLOR);
+        mainPanel.add(createWelcomePanel(), "HOME");
+        add(mainPanel);
+    }
 
-        UITheme.setupFrame(this, "Accueil");
+    private JPanel createWelcomePanel() {
+        JPanel welcomePanel = new JPanel(new GridBagLayout());
+        UITheme.setupPanel(welcomePanel);
 
-        JPanel mainPanel = new JPanel(new GridBagLayout());
-        UITheme.setupPanel(mainPanel);
         GridBagConstraints gbc = UITheme.createGridBagConstraints();
 
-        // Message de bienvenue
-        JLabel welcomeLabel = new JLabel("Bienvenue dans l'application d'examen");
+        // Création et configuration du label de bienvenue
+        JLabel welcomeLabel = new JLabel("Bienvenue dans l'application Quiz", SwingConstants.CENTER);
         UITheme.setupTitle(welcomeLabel);
-        gbc.gridx = 0;
-        gbc.gridy = 0;
-        gbc.gridwidth = 2;
-        gbc.anchor = GridBagConstraints.CENTER;
-        mainPanel.add(welcomeLabel, gbc);
-
-        // Label de sélection
-        JLabel roleLabel = new JLabel("Veuillez sélectionner votre rôle :");
-        UITheme.setupHeader(roleLabel);
-        gbc.gridy = 1;
-        gbc.insets = new Insets(30, 5, 10, 5);
-        mainPanel.add(roleLabel, gbc);
 
         // Panel pour les boutons
-        JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 20, 0));
-        buttonPanel.setBackground(UITheme.SECONDARY_COLOR);
+        JPanel buttonsPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 20, 20));
+        buttonsPanel.setBackground(UITheme.SECONDARY_COLOR);
 
-        // Bouton Étudiant
-        JButton studentButton = new JButton("Étudiant");
+        // Création et configuration des boutons
+        studentButton = new JButton("Espace Étudiant");
+        teacherButton = new JButton("Espace Enseignant");
+
         UITheme.setupButton(studentButton);
-        studentButton.addActionListener(e -> {
-            SessionManager.getInstance().setCurrentRole(UserRole.STUDENT);
-            new StudentView(orchestrator).setVisible(true);
-            dispose();
-        });
-
-        // Bouton Professeur
-        JButton teacherButton = new JButton("Professeur");
         UITheme.setupButton(teacherButton);
-        teacherButton.addActionListener(e -> {
-            SessionManager.getInstance().setCurrentRole(UserRole.TEACHER);
-            new TeacherView(orchestrator).setVisible(true);
-            dispose();
-        });
 
-        buttonPanel.add(studentButton);
-        buttonPanel.add(teacherButton);
+        studentButton.setPreferredSize(new Dimension(200, 50));
+        teacherButton.setPreferredSize(new Dimension(200, 50));
 
-        gbc.gridy = 2;
-        gbc.insets = new Insets(10, 5, 5, 5);
-        mainPanel.add(buttonPanel, gbc);
+        studentButton.addActionListener(this::userLogin);
+        teacherButton.addActionListener(this::userLogin);
 
-        add(mainPanel);
-        // On ne met pas de MenuBar ici car c'est la page de sélection du rôle
+        // Assemblage de l'interface
+        gbc.gridx = 0;
+        gbc.gridy = 0;
+        gbc.insets = new Insets(0, 0, 50, 0);
+        welcomePanel.add(welcomeLabel, gbc);
+
+        buttonsPanel.add(studentButton);
+        buttonsPanel.add(teacherButton);
+
+        gbc.gridy = 1;
+        welcomePanel.add(buttonsPanel, gbc);
+
+        return welcomePanel;
+    }
+
+    public void userLogin(ActionEvent actionEvent) {
+        String userId = JOptionPane.showInputDialog(
+                this,
+                "Entrez votre identifiant :",
+                "Authentification",
+                JOptionPane.PLAIN_MESSAGE
+        );
+        if (userId == null || userId.trim().isEmpty()) {
+            return;
+        }
+        UserRole role = (actionEvent.getSource() == studentButton) ? UserRole.STUDENT : UserRole.TEACHER;
+        if (loginController.authenticate(userId, role) != null) {
+            if (role == UserRole.STUDENT) {
+                StudentView newStudentView = new StudentView(this, dataStore, userId);
+                mainPanel.add(newStudentView, "STUDENT" + userId);
+                cardLayout.show(mainPanel, "STUDENT" + userId);
+            } else {
+                TeacherView newTeacherView = new TeacherView(this, dataStore, userId);
+                mainPanel.add(newTeacherView, "TEACHER" + userId);
+                cardLayout.show(mainPanel, "TEACHER" + userId);
+            }
+            return;
+        }
+        int option = JOptionPane.showConfirmDialog(
+                this,
+                "Identifiant incorrect ou role invalide. \n\n Voulez-vous créer un nouveau compte avec cet identifiant en tant que " + role + " ?",
+                "Créer un compte",
+                JOptionPane.YES_NO_OPTION
+        );
+        if (option == JOptionPane.YES_OPTION) {
+            String userName = JOptionPane.showInputDialog(
+                    this,
+                    "Entrez votre nom complet :",
+                    "Enregistrement",
+                    JOptionPane.PLAIN_MESSAGE
+            );
+            loginController.createUser(userId, userName, role);
+            if (role == UserRole.STUDENT) {
+                StudentView newStudentView = new StudentView(this, dataStore, userId);
+                mainPanel.add(newStudentView, "STUDENT" + userId);
+                cardLayout.show(mainPanel, "STUDENT" + userId);
+            } else {
+                TeacherView newTeacherView = new TeacherView(this, dataStore, userId);
+                mainPanel.add(newTeacherView, "TEACHER" + userId);
+                cardLayout.show(mainPanel, "TEACHER" + userId);
+            }
+        }
+    }
+
+    /**
+     * Affiche une vue spécifique en utilisant son nom dans le CardLayout
+     * @param viewName Le nom de la vue à afficher
+     */
+    public void showView(String viewName) {
+        cardLayout.show(mainPanel, viewName);
+    }
+
+    /**
+     * Retourne à la vue d'accueil principale
+     */
+    public void returnToHome() {
+        cardLayout.show(mainPanel, "HOME");
+    }
+
+    /**
+     * Affiche une vue personnalisée en l'ajoutant dynamiquement au CardLayout
+     * @param customView La vue personnalisée à afficher
+     */
+    public void showCustomView(JPanel customView) {
+        // Générer un ID unique pour la vue
+        String viewId = "VIEW_" + System.currentTimeMillis();
+
+        // Supprimer les anciennes vues personnalisées s'il y en a
+        for (Component comp : mainPanel.getComponents()) {
+            String name = mainPanel.getLayout().getClass().getName();
+            if (name.startsWith("VIEW_") && !name.equals(viewId)) {
+                mainPanel.remove(comp);
+            }
+        }
+
+        // Ajouter la nouvelle vue et l'afficher
+        mainPanel.add(customView, viewId);
+        cardLayout.show(mainPanel, viewId);
+
+        // Rafraîchir l'interface
+        mainPanel.revalidate();
+        mainPanel.repaint();
     }
 }

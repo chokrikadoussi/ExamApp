@@ -1,0 +1,93 @@
+[
+  {
+    "id": "prof.martin",
+    "fullName": "Dr. Jean Martin",
+    "role": "TEACHER"
+  },
+  {
+    "id": "prof.dubois",
+    "fullName": "Mme. Marie Dubois",
+    "role": "TEACHER"
+  },
+  {
+    "id": "prof.bernard",
+    "fullName": "M. Pierre Bernard",
+    "role": "TEACHER"
+  },
+  {
+    "id": "alice.lefebvre",
+    "fullName": "Alice Lefebvre",
+    "role": "STUDENT"
+  },
+  {
+    "id": "bob.moreau",
+    "fullName": "Bob Moreau",
+    "role": "STUDENT"
+  },
+  {
+    "id": "claire.laurent",
+    "fullName": "Claire Laurent",
+    "role": "STUDENT"
+  },
+  {
+    "id": "david.simon",
+    "fullName": "David Simon",
+    "role": "STUDENT"
+  },
+  {
+    "id": "emma.michel",
+    "fullName": "Emma Michel",
+    "role": "STUDENT"
+  },
+  {
+    "id": "fabien.garcia",
+    "fullName": "Fabien Garcia",
+    "role": "STUDENT"
+  },
+  {
+    "id": "gabrielle.roux",
+    "fullName": "Gabrielle Roux",
+    "role": "STUDENT"
+  },
+  {
+    "id": "hugo.leroy",
+    "fullName": "Hugo Leroy",
+    "role": "STUDENT"
+  },
+  {
+    "id": "ines.fournier",
+    "fullName": "Inès Fournier",
+    "role": "STUDENT"
+  },
+  {
+    "id": "julien.girard",
+    "fullName": "Julien Girard",
+    "role": "STUDENT"
+  },
+  {
+    "id": "karine.bonnet",
+    "fullName": "Karine Bonnet",
+    "role": "STUDENT"
+  },
+  {
+    "id": "louis.dupuis",
+    "fullName": "Louis Dupuis",
+    "role": "STUDENT"
+  },
+  {
+    "id": "marine.lambert",
+    "fullName": "Marine Lambert",
+    "role": "STUDENT"
+  },
+  {
+    "id": "nicolas.fontaine",
+    "fullName": "Nicolas Fontaine",
+    "role": "STUDENT"
+  },
+  {
+    "id": "olivia.rousseau",
+    "fullName": "Olivia Rousseau",
+    "role": "STUDENT"
+  }
+]
+

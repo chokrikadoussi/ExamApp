@@ -1,24 +1,69 @@
-[ {
-  "id" : "733eabab-9f94-4f91-a021-eb0b9cb1070e",
-  "title" : "cc1",
-  "coefficient" : 5.0,
-  "questions" : [ {
-    "type" : "numeric",
-    "id" : "question-1",
-    "title" : "4+2=",
-    "points" : 2,
-    "answer" : 6.0,
-    "marginOfError" : 1.0
-  }, {
-    "type" : "qcm",
-    "id" : "question-2",
-    "title" : "Capitale de France",
-    "points" : 1,
-    "options" : [ "Madrid", "Londres", "Paris" ],
-    "correctOptionIndex" : 2
-  } ],
-  "timeLimit" : 20,
-  "published" : true,
-  "questionCount" : 2,
-  "maxScore" : 3.0
-} ]
+[
+  {
+    "id": "quiz1_java_fundamentals",
+    "title": "Fondamentaux Java",
+    "timeLimit": 30,
+    "teacherId": "prof.martin",
+    "questionIds": [
+      "q1_java_class",
+      "q2_java_main",
+      "q3_java_oop",
+      "q5_java_int"
+    ],
+    "published": true,
+    "manualGrading": false
+  },
+  {
+    "id": "quiz2_oop",
+    "title": "Programmation Orientée Objet",
+    "timeLimit": 45,
+    "teacherId": "prof.dubois",
+    "questionIds": [
+      "q3_java_oop",
+      "q6_poo_encapsulation",
+      "q7_poo_heritage"
+    ],
+    "published": true,
+    "manualGrading": true
+  },
+  {
+    "id": "quiz3_db_algo",
+    "title": "Bases de données et Algorithmes",
+    "timeLimit": 60,
+    "teacherId": "prof.bernard",
+    "questionIds": [
+      "q8_db_sql",
+      "q9_algo_complexity",
+      "q10_algo_bubble"
+    ],
+    "published": true,
+    "manualGrading": false
+  },
+  {
+    "id": "quiz4_revision",
+    "title": "Quiz de révision général",
+    "timeLimit": 90,
+    "teacherId": "prof.martin",
+    "questionIds": [
+      "q1_java_class",
+      "q4_java_variables",
+      "q8_db_sql",
+      "q9_algo_complexity"
+    ],
+    "published": false,
+    "manualGrading": false
+  },
+  {
+    "id": "quiz5_quick_test",
+    "title": "Test rapide - Variables Java",
+    "timeLimit": 15,
+    "teacherId": "prof.dubois",
+    "questionIds": [
+      "q4_java_variables",
+      "q5_java_int"
+    ],
+    "published": true,
+    "manualGrading": false
+  }
+]
+
