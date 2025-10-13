@@ -1,34 +1,233 @@
-[ {
-  "quiz" : {
-    "id" : "733eabab-9f94-4f91-a021-eb0b9cb1070e",
-    "title" : "cc1",
-    "coefficient" : 5.0,
-    "questions" : [ {
-      "type" : "numeric",
-      "id" : "question-1",
-      "title" : "4+2=",
-      "points" : 2,
-      "answer" : 6.0,
-      "marginOfError" : 1.0
-    }, {
-      "type" : "qcm",
-      "id" : "question-2",
-      "title" : "Capitale de France",
-      "points" : 1,
-      "options" : [ "Madrid", "Londres", "Paris" ],
-      "correctOptionIndex" : 2
-    } ],
-    "timeLimit" : 20,
-    "published" : true,
-    "maxScore" : 3.0,
-    "questionCount" : 2
+[
+  {
+    "id": "submission1",
+    "quizId": "quiz1_java_fundamentals",
+    "studentId": "alice.lefebvre",
+    "answersByQuestionId": {
+      "q1_java_class": "0",
+      "q2_java_main": "1",
+      "q3_java_oop": "true",
+      "q5_java_int": "4.0"
+    },
+    "manualGradingRequired": {
+      "q1_java_class": false,
+      "q2_java_main": false,
+      "q3_java_oop": false,
+      "q5_java_int": false
+    },
+    "manualScores": {},
+    "teacherFeedback": {},
+    "submissionTime": "2025-09-10T14:30:00",
+    "score": 100.0,
+    "timeSpentMinutes": 25,
+    "fullyGraded": true,
+    "status": "DONE"
   },
-  "answersByQuestionId" : {
-    "question-1" : "6",
-    "question-2" : "2"
+  {
+    "id": "submission2",
+    "quizId": "quiz1_java_fundamentals",
+    "studentId": "bob.moreau",
+    "answersByQuestionId": {
+      "q1_java_class": "0",
+      "q2_java_main": "0",
+      "q3_java_oop": "true",
+      "q5_java_int": "4.0"
+    },
+    "manualGradingRequired": {
+      "q1_java_class": false,
+      "q2_java_main": false,
+      "q3_java_oop": false,
+      "q5_java_int": false
+    },
+    "manualScores": {},
+    "teacherFeedback": {},
+    "submissionTime": "2025-09-11T10:15:00",
+    "score": 75.0,
+    "timeSpentMinutes": 28,
+    "fullyGraded": true,
+    "status": "DONE"
   },
-  "submissionTime" : "2025-09-09T18:22:41.8155879",
-  "score" : 3.0,
-  "timeSpentMinutes" : 0,
-  "timeExceeded" : false
-} ]
+  {
+    "id": "submission3",
+    "quizId": "quiz2_oop",
+    "studentId": "claire.laurent",
+    "answersByQuestionId": {
+      "q3_java_oop": "true",
+      "q6_poo_encapsulation": "sécurité, modularité",
+      "q7_poo_heritage": "L'héritage permet de créer de nouvelles classes basées sur des classes existantes. Par exemple, une classe Voiture peut hériter de Véhicule pour réutiliser ses propriétés et méthodes."
+    },
+    "manualGradingRequired": {
+      "q3_java_oop": false,
+      "q6_poo_encapsulation": false,
+      "q7_poo_heritage": true
+    },
+    "manualScores": {
+      "q7_poo_heritage": 12
+    },
+    "teacherFeedback": {
+      "q7_poo_heritage": "Bonne explication avec un exemple pertinent. Manque quelques détails sur les avantages."
+    },
+    "submissionTime": "2025-09-08T16:45:00",
+    "score": 90.0,
+    "timeSpentMinutes": 40,
+    "fullyGraded": true,
+    "status": "DONE"
+  },
+  {
+    "id": "submission4",
+    "quizId": "quiz2_oop",
+    "studentId": "david.simon",
+    "answersByQuestionId": {
+      "q3_java_oop": "true",
+      "q6_poo_encapsulation": "sécurité",
+      "q7_poo_heritage": "Le principe d'héritage consiste à définir une classe qui hérite d'une autre."
+    },
+    "manualGradingRequired": {
+      "q3_java_oop": false,
+      "q6_poo_encapsulation": false,
+      "q7_poo_heritage": true
+    },
+    "manualScores": {},
+    "teacherFeedback": {},
+    "submissionTime": "2025-09-09T09:30:00",
+    "score": 50.0,
+    "timeSpentMinutes": 32,
+    "fullyGraded": false,
+    "status": "GRADING"
+  },
+  {
+    "id": "submission5",
+    "quizId": "quiz3_db_algo",
+    "studentId": "emma.michel",
+    "answersByQuestionId": {
+      "q8_db_sql": "0",
+      "q9_algo_complexity": "1",
+      "q10_algo_bubble": "10.0"
+    },
+    "manualGradingRequired": {
+      "q8_db_sql": false,
+      "q9_algo_complexity": false,
+      "q10_algo_bubble": false
+    },
+    "manualScores": {},
+    "teacherFeedback": {},
+    "submissionTime": "2025-09-12T14:20:00",
+    "score": 100.0,
+    "timeSpentMinutes": 45,
+    "fullyGraded": true,
+    "status": "DONE"
+  },
+  {
+    "id": "submission6",
+    "quizId": "quiz3_db_algo",
+    "studentId": "fabien.garcia",
+    "answersByQuestionId": {
+      "q8_db_sql": "0",
+      "q9_algo_complexity": "0",
+      "q10_algo_bubble": "12.0"
+    },
+    "manualGradingRequired": {
+      "q8_db_sql": false,
+      "q9_algo_complexity": false,
+      "q10_algo_bubble": false
+    },
+    "manualScores": {},
+    "teacherFeedback": {},
+    "submissionTime": "2025-09-13T11:05:00",
+    "score": 43.5,
+    "timeSpentMinutes": 55,
+    "fullyGraded": true,
+    "status": "DONE"
+  },
+  {
+    "id": "submission7",
+    "quizId": "quiz5_quick_test",
+    "studentId": "gabrielle.roux",
+    "answersByQuestionId": {
+      "q4_java_variables": "false",
+      "q5_java_int": "4.0"
+    },
+    "manualGradingRequired": {
+      "q4_java_variables": false,
+      "q5_java_int": false
+    },
+    "manualScores": {},
+    "teacherFeedback": {},
+    "submissionTime": "2025-09-14T10:30:00",
+    "score": 100.0,
+    "timeSpentMinutes": 12,
+    "fullyGraded": true,
+    "status": "DONE"
+  },
+  {
+    "id": "submission8",
+    "quizId": "quiz5_quick_test",
+    "studentId": "hugo.leroy",
+    "answersByQuestionId": {
+      "q4_java_variables": "true",
+      "q5_java_int": "4.0"
+    },
+    "manualGradingRequired": {
+      "q4_java_variables": false,
+      "q5_java_int": false
+    },
+    "manualScores": {},
+    "teacherFeedback": {},
+    "submissionTime": "2025-09-14T14:45:00",
+    "score": 50.0,
+    "timeSpentMinutes": 10,
+    "fullyGraded": true,
+    "status": "DONE"
+  },
+  {
+    "id": "submission9",
+    "quizId": "quiz2_oop",
+    "studentId": "ines.fournier",
+    "answersByQuestionId": {
+      "q3_java_oop": "true",
+      "q6_poo_encapsulation": "réutilisabilité, maintenance",
+      "q7_poo_heritage": "L'héritage est un mécanisme qui permet à une classe d'hériter des attributs et méthodes d'une autre classe. Exemple: une classe Employé peut avoir des sous-classes comme Technicien, Manager, etc. qui héritent des propriétés communes de la classe Employé."
+    },
+    "manualGradingRequired": {
+      "q3_java_oop": false,
+      "q6_poo_encapsulation": false,
+      "q7_poo_heritage": true
+    },
+    "manualScores": {
+      "q7_poo_heritage": 15
+    },
+    "teacherFeedback": {
+      "q7_poo_heritage": "Excellent exemple et définition précise. Vous avez mentionné un exemple pertinent et expliqué clairement le concept."
+    },
+    "submissionTime": "2025-09-10T13:25:00",
+    "score": 100.0,
+    "timeSpentMinutes": 38,
+    "fullyGraded": true,
+    "status": "DONE"
+  },
+  {
+    "id": "submission10",
+    "quizId": "quiz1_java_fundamentals",
+    "studentId": "julien.girard",
+    "answersByQuestionId": {
+      "q1_java_class": "0",
+      "q2_java_main": "3",
+      "q3_java_oop": "false",
+      "q5_java_int": "2.0"
+    },
+    "manualGradingRequired": {
+      "q1_java_class": false,
+      "q2_java_main": false,
+      "q3_java_oop": false,
+      "q5_java_int": false
+    },
+    "manualScores": {},
+    "teacherFeedback": {},
+    "submissionTime": "2025-09-13T09:15:00",
+    "score": 25.0,
+    "timeSpentMinutes": 22,
+    "fullyGraded": true,
+    "status": "DONE"
+  }
+]
+

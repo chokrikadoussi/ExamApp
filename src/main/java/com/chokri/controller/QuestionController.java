@@ -1,132 +1,209 @@
 package com.chokri.controller;
 
-import com.chokri.model.Question;
-import com.chokri.service.QuestionService;
+import com.chokri.model.question.*;
+import com.chokri.model.quiz.Quiz;
+import com.chokri.repository.JsonDataStore;
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Contrôleur gérant les questions.
- * Utilise l'injection de dépendances au lieu du pattern singleton.
- */
 public class QuestionController {
-    private final QuestionService questionService;
+    private final JsonDataStore dataStore;
+    private Question currentQuestion;
+    private final QuizController quizController;
 
-    // Injection de dépendances via constructeur
-    public QuestionController(QuestionService questionService) {
-        this.questionService = questionService;
+    public QuestionController(QuizController quizController, JsonDataStore dataStore) {
+        this.dataStore = dataStore;
+        this.quizController = quizController;
     }
 
-    /**
-     * Crée une question à réponse textuelle.
-     *
-     * @param title Le titre de la question
-     * @param answersCSV Les réponses acceptables séparées par des virgules
-     * @param points Le nombre de points attribués à la question
-     * @return La question créée
-     */
     public Question createTextQuestion(String title, String answersCSV, int points) {
-        return questionService.createTextQuestion(title, answersCSV, points);
+        validateCommonFields(title, points);
+        if (answersCSV == null || answersCSV.trim().isEmpty()) {
+            throw new IllegalArgumentException("La réponse ne peut pas être vide");
+        }
+
+        currentQuestion = new QuestionText(title, answersCSV, points);
+        List<Question> questions = getAllQuestions();
+        questions.add(currentQuestion);
+        dataStore.saveQuestions(questions);
+
+        // Ajouter la question au quiz courant
+        addQuestionToCurrentQuiz(currentQuestion.getId());
+
+        return currentQuestion;
     }
 
-    /**
-     * Crée une question à réponse numérique.
-     *
-     * @param title Le titre de la question
-     * @param answer La réponse numérique
-     * @param errorMargin La marge d'erreur acceptable
-     * @param points Le nombre de points attribués à la question
-     * @return La question créée
-     * @throws IllegalArgumentException si les valeurs numériques sont invalides
-     */
-    public Question createNumericQuestion(String title, String answer, String errorMargin, int points) {
-        try {
-            double numericAnswer = Double.parseDouble(answer);
-            double numericErrorMargin = Double.parseDouble(errorMargin);
-            return questionService.createNumericQuestion(title, numericAnswer, numericErrorMargin, points);
-        } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("Format numérique invalide", e);
+    public Question createNumericQuestion(String title, double answer, double marginOfError, int points) {
+        validateCommonFields(title, points);
+
+        if (marginOfError <= 0) {
+            throw new IllegalArgumentException("La marge d'erreur doit être positive");
+        }
+
+        currentQuestion = new QuestionNum(title, answer, marginOfError, points);
+        List<Question> questions = getAllQuestions();
+        questions.add(currentQuestion);
+        dataStore.saveQuestions(questions);
+
+        // Ajouter la question au quiz courant
+        addQuestionToCurrentQuiz(currentQuestion.getId());
+
+        return currentQuestion;
+    }
+
+    public Question createQCMQuestion(String title, List<String> options, List<Integer> correctIndices, int points) {
+        validateCommonFields(title, points);
+        if (options == null || options.size() < 2) {
+            throw new IllegalArgumentException("Un QCM doit avoir au moins 2 options");
+        }
+        if (correctIndices == null || correctIndices.isEmpty()) {
+            throw new IllegalArgumentException("Il doit y avoir au moins une bonne réponse");
+        }
+        if (options.stream().anyMatch(opt -> opt == null || opt.trim().isEmpty())) {
+            throw new IllegalArgumentException("Les options ne peuvent pas être vides");
+        }
+        for (Integer idx : correctIndices) {
+            if (idx == null || idx < 0 || idx >= options.size()) {
+                throw new IllegalArgumentException("L'index de la/les réponse(s) correcte(s) est invalide");
+            }
+        }
+        currentQuestion = new QuestionQCM(title, options.toArray(new String[0]), correctIndices, points);
+        List<Question> questions = getAllQuestions();
+        questions.add(currentQuestion);
+        dataStore.saveQuestions(questions);
+        addQuestionToCurrentQuiz(currentQuestion.getId());
+        return currentQuestion;
+    }
+
+    // Surcharge pour QCM à réponse unique
+    public Question createQCMQuestion(String title, List<String> options, int correctIndex, int points) {
+        return createQCMQuestion(title, options, List.of(correctIndex), points);
+    }
+
+    public boolean canRemoveQCMOption(int totalOptions) {
+        return totalOptions > 2;
+    }
+
+    public Question createYesNoQuestion(String title, boolean correctAnswer, int points) {
+        validateCommonFields(title, points);
+        currentQuestion = new QuestionYesNo(title, correctAnswer, points);
+        List<Question> questions = getAllQuestions();
+        questions.add(currentQuestion);
+        dataStore.saveQuestions(questions);
+
+        // Ajouter la question au quiz courant
+        addQuestionToCurrentQuiz(currentQuestion.getId());
+
+        return currentQuestion;
+    }
+
+    public Question createOpenQuestion(String title, int points) {
+        validateCommonFields(title, points);
+
+        currentQuestion = new Question(title, points);
+        List<Question> questions = getAllQuestions();
+        questions.add(currentQuestion);
+        dataStore.saveQuestions(questions);
+
+        // Ajouter la question au quiz courant
+        addQuestionToCurrentQuiz(currentQuestion.getId());
+
+        return currentQuestion;
+    }
+
+    private void addQuestionToCurrentQuiz(String questionId) {
+        Quiz currentQuiz = quizController.getCurrentQuiz();
+        if (currentQuiz != null) {
+            currentQuiz.addQuestionById(questionId);
+            dataStore.updateQuiz(currentQuiz);
         }
     }
 
-    /**
-     * Crée une question à choix multiples.
-     *
-     * @param title Le titre de la question
-     * @param options Les options de réponse
-     * @param correctOptionIndex L'index de la bonne réponse
-     * @param points Le nombre de points attribués à la question
-     * @return La question créée
-     */
-    public Question createQCMQuestion(String title, String[] options, int correctOptionIndex, int points) {
-        return questionService.createQCMQuestion(title, options, correctOptionIndex, points);
+    private void validateCommonFields(String title, int points) {
+        if (title == null || title.trim().isEmpty()) {
+            throw new IllegalArgumentException("Le titre ne peut pas être vide");
+        }
+        if (points <= 0) {
+            throw new IllegalArgumentException("Le nombre de points doit être un entier positif");
+        }
     }
 
-    /**
-     * Récupère toutes les questions.
-     *
-     * @return La liste de toutes les questions
-     */
+    public Question getCurrentQuestion() {
+        return currentQuestion;
+    }
+
     public List<Question> getAllQuestions() {
-        return questionService.getAllQuestions();
+        List<Question> questions = dataStore.getAllQuestions();
+        return (questions != null) ? questions : new ArrayList<>();
     }
 
-    /**
-     * Récupère une question par son identifiant.
-     *
-     * @param id L'identifiant de la question
-     * @return La question correspondante, s'elle existe
-     */
     public Optional<Question> getQuestionById(String id) {
-        return questionService.getQuestionById(id);
+        return getAllQuestions().stream()
+                .filter(q -> q.getId().equals(id))
+                .findFirst();
     }
 
-    /**
-     * Vérifie si une question existe.
-     *
-     * @param id L'identifiant de la question
-     * @return true si la question existe, false sinon
-     */
-    public boolean questionExists(String id) {
-        return questionService.questionExists(id);
+    public List<Question> getQuestionsByIds(List<String> ids) {
+        if (ids == null || ids.isEmpty()) {
+            return new ArrayList<>();
+        }
+        List<Question> allQuestions = getAllQuestions();
+        return allQuestions.stream()
+                .filter(q -> ids.contains(q.getId()))
+                .sorted(Comparator.comparingInt(q -> ids.indexOf(q.getId())))
+                .collect(java.util.stream.Collectors.toList());
     }
 
-    /**
-     * Met à jour une question.
-     *
-     * @param question La question à mettre à jour
-     * @return La question mise à jour
-     */
-    public Question updateQuestion(Question question) {
-        return questionService.updateQuestion(question);
+    public void deleteQuestion(String id) {
+        List<Question> questions = getAllQuestions();
+        questions.removeIf(q -> q.getId().equals(id));
+        dataStore.saveQuestions(questions);
     }
 
-    /**
-     * Supprime une question.
-     *
-     * @param question La question à supprimer
-     */
-    public void deleteQuestion(Question question) {
-        questionService.deleteQuestion(question);
+    public boolean validateAnswer(Question question, String answer) {
+        if (question == null || answer == null) {
+            return false;
+        }
+
+        // La validation est déléguée à chaque type de question
+        return question.checkAnswer(answer);
     }
 
-    /**
-     * Supprime une question par son identifiant.
-     *
-     * @param id L'identifiant de la question à supprimer
-     */
-    public void deleteQuestionById(String id) {
-        questionService.deleteQuestionById(id);
+    public int calculatePoints(Question question, String answer) {
+        if (validateAnswer(question, answer)) {
+            return question.getPoints();
+        }
+        return 0;
     }
 
-    /**
-     * Valide la réponse d'un utilisateur à une question.
-     *
-     * @param question La question posée
-     * @param userAnswer La réponse de l'utilisateur
-     * @return true si la réponse est correcte, false sinon
-     */
-    public boolean validateAnswer(Question question, String userAnswer) {
-        return questionService.validateAnswer(question, userAnswer);
+    public boolean updateQuestion(Question question) {
+        if (question == null || question.getId() == null) {
+            return false;
+        }
+
+        List<Question> questions = getAllQuestions();
+        boolean found = false;
+
+        for (int i = 0; i < questions.size(); i++) {
+            if (questions.get(i).getId().equals(question.getId())) {
+                questions.set(i, question);
+                found = true;
+                break;
+            }
+        }
+
+        if (found) {
+            try {
+                dataStore.saveQuestions(questions);
+                return true;
+            } catch (Exception e) {
+                System.err.println("Error updating question: " + e.getMessage());
+                return false;
+            }
+        }
+
+        return false;
     }
 }

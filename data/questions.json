@@ -1,27 +1,98 @@
 [
   {
-    "type": "numeric",
-    "id": "question-1",
-    "title": "4+2=",
-    "points": 2,
-    "answer": 6.0,
-    "marginOfError": 1.0
+    "type": "qcm",
+    "id": "q1_java_class",
+    "title": "Quel est le mot-clé pour définir une classe en Java ?",
+    "points": 5,
+    "teacherFeedback": "",
+    "manualScore": null,
+    "options": ["class", "Class", "define", "create"],
+    "correctOptionIndices": [0]
   },
   {
     "type": "qcm",
-    "id": "question-2",
-    "title": "Capitale de France",
-    "points": 1,
-    "options": ["Madrid", "Londres", "Paris"],
-    "correctOptionIndex": 2
-  },
-  {
-    "type": "qcm",
-    "id": "question-3",
-    "title": "Combien de côté a un carré ?",
+    "id": "q2_java_main",
+    "title": "Quelle méthode est appelée en premier dans une application Java ?",
     "points": 10,
-    "options": ["4", "5", "6"],
-    "correctOptionIndex": 0
+    "teacherFeedback": "",
+    "manualScore": null,
+    "options": ["start()", "main()", "init()", "run()"],
+    "correctOptionIndices": [1]
+  },
+  {
+    "type": "yesno",
+    "id": "q3_java_oop",
+    "title": "Java est un langage orienté objet",
+    "points": 5,
+    "teacherFeedback": "",
+    "manualScore": null,
+    "correctAnswer": true
+  },
+  {
+    "type": "yesno",
+    "id": "q4_java_variables",
+    "title": "Les variables en Java sont toujours initialisées automatiquement",
+    "points": 5,
+    "teacherFeedback": "",
+    "manualScore": null,
+    "correctAnswer": false
+  },
+  {
+    "type": "numeric",
+    "id": "q5_java_int",
+    "title": "Combien d'octets fait un int en Java ?",
+    "points": 5,
+    "teacherFeedback": "",
+    "manualScore": null,
+    "answer": 4.0,
+    "marginOfError": 0.0
+  },
+  {
+    "type": "text",
+    "id": "q6_poo_encapsulation",
+    "title": "Citez deux avantages de l'encapsulation en POO",
+    "points": 10,
+    "teacherFeedback": "",
+    "manualScore": null,
+    "answers": ["sécurité", "modularité", "maintenance", "réutilisabilité", "abstraction"]
+  },
+  {
+    "type": "open",
+    "id": "q7_poo_heritage",
+    "title": "Expliquez le principe de l'héritage en programmation orientée objet avec un exemple concret",
+    "points": 15,
+    "teacherFeedback": "",
+    "manualScore": null
+  },
+  {
+    "type": "qcm",
+    "id": "q8_db_sql",
+    "title": "Quel langage est utilisé pour interroger une base de données relationnelle ?",
+    "points": 5,
+    "teacherFeedback": "",
+    "manualScore": null,
+    "options": ["SQL", "HTML", "CSS", "XML"],
+    "correctOptionIndices": [0]
+  },
+  {
+    "type": "qcm",
+    "id": "q9_algo_complexity",
+    "title": "Quelle est la complexité temporelle de la recherche binaire ?",
+    "points": 10,
+    "teacherFeedback": "",
+    "manualScore": null,
+    "options": ["O(n)", "O(log n)", "O(n²)", "O(1)"],
+    "correctOptionIndices": [1]
+  },
+  {
+    "type": "numeric",
+    "id": "q10_algo_bubble",
+    "title": "Dans un tri à bulles, combien de comparaisons maximum pour 5 éléments ?",
+    "points": 8,
+    "teacherFeedback": "",
+    "manualScore": null,
+    "answer": 10.0,
+    "marginOfError": 0.0
   }
 ]
 
