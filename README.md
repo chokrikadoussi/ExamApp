@@ -1,6 +1,5 @@
 # PartielApp - Application de Gestion d'Examens
 
-[![GitHub issues](https://img.shields.io/github/issues/username/repo.svg)]
 [![Java Version](https://img.shields.io/badge/Java-23-blue.svg)](https://openjdk.java.net/)
 [![Maven Build](https://img.shields.io/badge/build-Maven-red.svg)](https://maven.apache.org/)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE.md)
@@ -117,3 +116,4 @@ Table : trier par date décroissante
 ## Licence
 
 Ce projet est sous licence MIT. Voir le fichier [LICENSE.md](LICENSE.md) pour plus de détails.
+
